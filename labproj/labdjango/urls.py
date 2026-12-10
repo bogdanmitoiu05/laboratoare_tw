@@ -12,5 +12,5 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('universities/', views.universities, name='universities'),
     path('api/', views.api_page, name='api_page'),
-    path('submit-review/', views.submit_review, name='submit_review'),
+    path('submit-review/', views.submit_reivew, name='submit-review'),
 ]

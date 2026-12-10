@@ -29,6 +29,14 @@ def update_review(request, review_id):
     else:
         form = ReviewForm(instance=review)
     return render(request, 'html/update_review.html', {'form': form})
+
+def delete_review(request, review_id):
+    review = get_object_or_404(Review, pk=review_id)
+    if request.method == 'POST':
+        review.delete_review()
+        return redirect('home')
+    return render(request, 'html/delete_review.html', {'review':
+    review})
 def loadingscreen(request):
     return render(request, "./html/loading.html")
 

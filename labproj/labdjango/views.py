@@ -1,10 +1,24 @@
-from django.shortcuts import render
-
+from django.shortcuts import render, redirect
+from .models import Review
+from .forms import ReviewForm
 # Create your views here.
 
 from django.shortcuts import render, HttpResponse
 def home(request):
-    return render(request, "./html/home.html")
+    reviews = Review.objects.all().order_by("-date")
+    return render(request, "./html/home.html", {'reviews':reviews})
+
+
+def submit_reivew(request):
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = ReviewForm()
+    return render(request, 'html/submit_review.html',{'form':form})
+
 
 def loadingscreen(request):
     return render(request, "./html/loading.html")

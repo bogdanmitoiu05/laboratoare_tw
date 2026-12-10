@@ -51,6 +51,7 @@
             <p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
             <p>Rating: {{ review.rating }}</p>
             <p>{{ review.comment }}</p>
+            <a href="{% url 'update_review' review.id %}">Update</a>
           </li>
           {% endfor %}
         </ul>

@@ -66,6 +66,7 @@
                 <p id="posted-on">Posted on {{ post.post_date }}</p>
                 <img src="{{ post.image.url }}" alt="{{ post.alt_text }}" class="post-image">
                 <p>{{ post.paragraph }}</p>
+                <a class="post-details-link" href="{% url 'post_detail' post.id %}">Detalii</a>
               </article>
             {% endfor %}
           {% endblock %}

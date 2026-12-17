@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ro">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ post.title }}</title>
+        <link rel="stylesheet" href="{% static 'CSS/post_details.css' %}">
+    </head>
+    <body>
+        <main class="post-detail">
+            <article>
+                <h1>{{ post.title }}</h1>
+                <p class="post-detail-date">Posted on {{ post.post_date }}</p>
+                <img class="post-detail-image" src="{{ post.image.url }}" alt="{{ post.alt_text }}">
+                <p>{{ post.paragraph }}</p>
+                <p>{{ post.body_text }}</p>
+            </article>
+        </main>
+    </body>
+</html>

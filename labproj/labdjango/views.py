@@ -61,3 +61,7 @@ def universities(request):
     return render(request, "./html/universities.html")
 def api_page(request):
     return render(request, "./html/apiname.html")
+
+def post_detail(request, post_id):
+    post = get_object_or_404(Post, pk=post_id)
+    return render(request, './html/post_detail.html', {'post': post})

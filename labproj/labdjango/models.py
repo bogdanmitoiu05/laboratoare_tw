@@ -19,5 +19,6 @@ class Post(models.Model):
     title = models.CharField(max_length=256)
     post_date = models.DateField()
     image = models.ImageField(upload_to='static/assets/images')
-    paragraph = models.TextField(max_length=16535)
+    paragraph = models.TextField(max_length=4096)
     alt_text = models.CharField(max_length=1024)
+    body_text = models.TextField(max_length=16536, default='')

@@ -92,6 +92,21 @@ main > section:last-child article {
   border-radius: 6px;
   object-fit: cover;
 }
+.post-details-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background-color: goldenrod;
+  color: #343536;
+  font-weight: bold;
+  text-decoration: none;
+}
+.post-details-link:hover,
+.post-details-link:focus-visible {
+  background-color: #b8860b;
+  color: #fff;
+}
 .btn {
   display: inline-block;
   padding: 5px;

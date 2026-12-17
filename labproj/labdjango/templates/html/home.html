@@ -58,6 +58,18 @@
         </ul>
         <a href="{% url 'submit-review' %}">Leave a Review</a>
         </section>
+        <section>
+          {% block content %}
+            {% for post in posts %}
+              <article>
+                <h2 class="post-title">{{ post.title }}</h2>
+                <p id="posted-on">Posted on {{ post.post_date }}</p>
+                <img src="{{ post.image.url }}" alt="{{ post.alt_text }}" class="post-image">
+                <p>{{ post.paragraph }}</p>
+              </article>
+            {% endfor %}
+          {% endblock %}
+        </section>
     </main>
     <footer>
       <div class="container">

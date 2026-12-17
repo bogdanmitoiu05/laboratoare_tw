@@ -1,12 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Review
+from .models import Review, Post
 from .forms import ReviewForm
+
 # Create your views here.
 
 from django.shortcuts import render, HttpResponse
 def home(request):
     reviews = Review.objects.all().order_by("-date")
-    return render(request, "./html/home.html", {'reviews':reviews})
+    posts = Post.objects.all()
+    return render(request, "./html/home.html", {'reviews':reviews, 'posts':posts})
 
 
 def submit_reivew(request):
